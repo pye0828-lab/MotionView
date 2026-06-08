@@ -1,0 +1,14 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run MotionView",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/main_MotionView.py",
+            "python": "${workspaceFolder}/venv/Scripts/python.exe",
+            "preLaunchTask": "venv: setup",
+            "console": "integratedTerminal"
+        }
+    ]
+}

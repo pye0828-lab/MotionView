@@ -1,0 +1,135 @@
+# ---- MotionView 프로젝트 제외 항목 ----
+
+# 참조 자료 (형상관리 제외)
+references/
+
+# 가상환경 (프로젝트 로컬 venv)
+venv/
+
+# 빌드 결과물
+dist/
+build/
+Output/
+
+# 빌드 시 생성 (git describe 결과를 박는 임시 버전 파일)
+core/_version.py
+
+# ---- Python 기본 제외 항목 ----
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Translations
+*.mo
+*.pot
+
+# Environments
+.env
+.venv
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+# .python-version
+
+# PEP 582
+__pypackages__/
+
+# SageMath parsed files
+*.sage.py
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# pytype static type analyzer
+.pytype/
+
+# Cython debug symbols
+cython_debug/
+
+# VS Code (공유 설정은 .vscode/.gitignore 에서 개별 제외)
+# .vscode/
+
+# SourceInsight
+*.IAB
+*.IAD
+*.IMD
+*.PFI
+*.PO
+*.PRI
+*.PS
+*.SearchResults
+*.WK3
+*.IMB
+*.PR
+*.si4project
