@@ -69,7 +69,7 @@ REM --- Remove stale spec to force regeneration with current settings ---
 if exist "%APP_NAME%.spec" del "%APP_NAME%.spec"
 
 REM --- Build (console + log simultaneously) ---
-python -m PyInstaller --onedir --name "%APP_NAME%" main_MotionView.py 2>&1 | %PS_APPEND%
+python -m PyInstaller --onedir --windowed --name "%APP_NAME%" main_MotionView.py 2>&1 | %PS_APPEND%
 
 REM --- Footer ---
 (
