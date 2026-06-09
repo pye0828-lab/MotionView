@@ -8,6 +8,9 @@ APP_NAME = "MotionView"
 # (.git 없음 + 빌드 시 생성되는 core/_version.py 도 없을 때만 이 값으로 폴백)
 FALLBACK_VERSION = "0.0.1"
 
+# 로딩 최대 행 수 — Excel 최대 행(2^20)과 동일 기준
+MAX_LOAD_ROWS = 1024 * 1024   # 1,048,576
+
 
 def get_app_version():
     """런타임 버전 결정 (3단 우선순위):

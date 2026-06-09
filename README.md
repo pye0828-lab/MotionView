@@ -188,3 +188,66 @@ git checkout main           # main 최신
   .vscode/launch.json:  "Run MyApp" / main_MyApp.py
 ```
 
+---
+
+## 8. 앱 전역 상수 (`core/config.py`)
+
+앱 이름·버전·동작 제한값 등 **다른 모듈에서도 참조하는 전역 상수**는 `core/config.py` 한 곳에서 관리한다.
+
+```python
+# core/config.py
+APP_NAME         = "MotionView"
+FALLBACK_VERSION = "0.1.0"            # git 태그가 없을 때만 쓰는 정적 폴백
+APP_VERSION      = get_app_version()  # 결정된 최종 버전 (위 "5. 버전 관리" 참조)
+
+# 로딩 최대 행 수 — Excel 최대 행(2^20)과 동일 기준
+MAX_LOAD_ROWS = 1024 * 1024   # 1,048,576
+```
+
+### MAX_LOAD_ROWS
+
+- `1024 * 1024 = 1,048,576` — Excel 시트 최대 행 수와 동일.
+- 이 행 수를 초과하는 CSV를 열면 **분할 여부를 묻는 팝업**이 표시된다.
+  - **Yes**: 같은 폴더에 `원본명_step1.csv`, `_step2.csv` … 로 분할 저장.
+  - **No**: 첫 `MAX_LOAD_ROWS`행만 로딩.
+- 제한을 바꾸려면 이 파일의 `MAX_LOAD_ROWS` 값만 수정한다.
+
+---
+
+## 9. 표시 채널 (`core/channels.py`)
+
+기본 채널은 3축 가속도이며, 수식 기반 파생 채널을 추가할 수 있다.
+
+### 기본 채널
+
+| 채널 | 단위 | 설명 |
+|------|------|------|
+| AccX | g | X축 가속도 |
+| AccY | g | Y축 가속도 |
+| AccZ | g | Z축 가속도 |
+
+### 파생 채널
+
+| 채널 | 수식 | 정식 명칭 | 단위 |
+|------|------|-----------|------|
+| **SVM** | $\sqrt{AccX^2 + AccY^2 + AccZ^2}$ | Signal Vector Magnitude | g |
+
+SVM은 3축 가속도 벡터의 크기(Euclidean Norm)로, 축 방향에 관계없이 운동의 전체 강도를 하나의 값으로 나타낸다.  
+가속도 센서 기반 행동 인식(Activity Recognition) 분야의 표준 파생 지표다.
+
+### 채널 추가 방법
+
+`core/channels.py` 의 `CHANNELS` 리스트에 항목을 추가한다.
+
+```python
+Channel(
+    key   = "rms",                          # 내부 식별 키
+    label = "RMS",                          # 범례·커서 패널 약칭
+    full_label = "Root Mean Square",        # 통계 패널 전체 이름
+    color = "#FF88FF",
+    fn    = lambda ds: np.sqrt((ds.x**2 + ds.y**2 + ds.z**2) / 3),
+)
+```
+
+새 채널은 자동으로 범례, 커서 패널, 통계 패널에 반영된다.
+
