@@ -1,7 +1,7 @@
 # MotionView
 
 **PyQt5** 기반 GUI 데스크탑 앱 스캐폴드.
-venv + cmd 런처 백본에 PyQt5 최소 윈도우를 얹은 재사용 기준점이다.
+이 브랜치(`b_qt5`)는 메뉴바(File·Help)를 갖춘 기본 창을 제공하는 재사용 백본이다.
 
 프로젝트 로컬 `venv` + cmd 런처로 개발/실행/빌드를 관리한다.
 
@@ -41,7 +41,7 @@ PYTHON_DIR=%USERPROFILE%\AppData\Local\Programs\Python\Python312
 | 파일 | 동작 |
 |------|------|
 | `01_startVenv.cmd` | venv 없으면 생성 + 패키지 설치, 있으면 활성화 → cmd 창 진입 |
-| `01_runApp.cmd` | venv 활성화 후 `main_MotionView.py` 실행 |
+| `01_runApp.cmd` | venv 활성화 후 `main_MotionView.py` 실행 (메뉴바 GUI 창) |
 | `01_buildPyApp.cmd` | venv 활성화 후 PyInstaller 빌드 → `dist\MotionView\` 폴더 |
 | `01_distClean.cmd` | venv·빌드 산출물 삭제 (clone 직후 상태로 복원) |
 

@@ -72,7 +72,7 @@ MotionView/
 
 1. **완료** ? 콘솔 백본 → tag `Init_Consol` (main 공통)
 2. **완료** ? PyQt5 최소 창 → tag `Init_Qt5`
-3. **다음** ? 메뉴바·헬프 GUI
+3. **완료** ? 메뉴바(File·Help)·About 팝업 GUI
 
 ## 파일 명명 규칙
 
