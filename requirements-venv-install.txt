@@ -1,4 +1,8 @@
 # venv package list (pinned)
 # install : scripts\installModules.cmd   -> pip install -r this file
 # update  : scripts\makeVenvFreeze.cmd   -> pip freeze overwrites this file
+#
+# pygame-ce : Community Edition fork of pygame
+#             same API (import pygame), supports Python 3.12+
+pygame-ce>=2.1.3
 PyInstaller>=5.0

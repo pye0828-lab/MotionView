@@ -1,7 +1,7 @@
 # MotionView
 
-가속도 센서 데이터를 시각화하는 GUI 데스크탑 툴.
-개발 환경(venv) 검증용 콘솔 예제를 거쳐, **PySide6** 기반 GUI로 본격 구현한다.
+**pygame-ce** 기반 데스크탑 앱 스캐폴드.
+이 브랜치(`b_pygame`)는 창에 "Hello, World!" 를 출력하는 최소 예제이다.
 
 프로젝트 로컬 `venv` + cmd 런처로 개발/실행/빌드를 관리한다.
 
@@ -41,11 +41,15 @@ PYTHON_DIR=%USERPROFILE%\AppData\Local\Programs\Python\Python312
 | 파일 | 동작 |
 |------|------|
 | `01_startVenv.cmd` | venv 없으면 생성 + 패키지 설치, 있으면 활성화 → cmd 창 진입 |
-| `01_runApp.cmd` | venv 활성화 후 `main_MotionView.py` 실행 |
+| `01_runApp.cmd` | venv 활성화 후 `main_MotionView.py` 실행 (pygame 창) |
 | `01_buildPyApp.cmd` | venv 활성화 후 PyInstaller 빌드 → `dist\MotionView\` 폴더 |
 | `01_distClean.cmd` | venv·빌드 산출물 삭제 (clone 직후 상태로 복원) |
 
 > 최초 1회 `01_startVenv.cmd` 만 실행하면 venv 생성과 패키지 설치가 끝난다.
+
+> **💡 빌드 디버깅 팁**: `01_buildPyApp.cmd` 는 기본적으로 `--windowed` 옵션으로 빌드하여 배포 exe에 콘솔 창이 뜨지 않는다.
+> 빌드된 exe에서 `print()` 출력·예외 메시지를 확인하려면 `01_buildPyApp.cmd` 의 해당 줄에서 `--windowed` 를 제거하고 빌드한다.
+> 소스를 직접 실행(`01_runApp.cmd` 또는 VS Code F5)할 때는 이 옵션이 적용되지 않으므로 항상 콘솔 출력을 볼 수 있다.
 
 ---
 
