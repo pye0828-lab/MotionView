@@ -1,7 +1,7 @@
 # MotionView
 
-**pygame-ce** 기반 데스크탑 앱 스캐폴드.
-이 브랜치(`b_pygame`)는 창에 "Hello, World!" 를 출력하는 최소 예제이다.
+**pygame-ce** 기반 게임 백본 스캐폴드.
+이 브랜치(`b_pygame`)는 공이 벽과 패들에 튕기는 핀볼 예제를 제공한다.
 
 프로젝트 로컬 `venv` + cmd 런처로 개발/실행/빌드를 관리한다.
 
@@ -41,7 +41,7 @@ PYTHON_DIR=%USERPROFILE%\AppData\Local\Programs\Python\Python312
 | 파일 | 동작 |
 |------|------|
 | `01_startVenv.cmd` | venv 없으면 생성 + 패키지 설치, 있으면 활성화 → cmd 창 진입 |
-| `01_runApp.cmd` | venv 활성화 후 `main_MotionView.py` 실행 (pygame 창) |
+| `01_runApp.cmd` | venv 활성화 후 `main_MotionView.py` 실행 (핀볼 / 방향키로 패들 조작) |
 | `01_buildPyApp.cmd` | venv 활성화 후 PyInstaller 빌드 → `dist\MotionView\` 폴더 |
 | `01_distClean.cmd` | venv·빌드 산출물 삭제 (clone 직후 상태로 복원) |
 
@@ -50,6 +50,15 @@ PYTHON_DIR=%USERPROFILE%\AppData\Local\Programs\Python\Python312
 > **💡 빌드 디버깅 팁**: `01_buildPyApp.cmd` 는 기본적으로 `--windowed` 옵션으로 빌드하여 배포 exe에 콘솔 창이 뜨지 않는다.
 > 빌드된 exe에서 `print()` 출력·예외 메시지를 확인하려면 `01_buildPyApp.cmd` 의 해당 줄에서 `--windowed` 를 제거하고 빌드한다.
 > 소스를 직접 실행(`01_runApp.cmd` 또는 VS Code F5)할 때는 이 옵션이 적용되지 않으므로 항상 콘솔 출력을 볼 수 있다.
+
+> **💡 전체화면 팁**: `main_MotionView.py` 의 `pygame.display.set_mode((WIDTH, HEIGHT))` 에 `pygame.FULLSCREEN` 플래그를 추가하면 전체화면으로 실행된다.
+> 모니터 해상도 그대로 쓰려면 `set_mode((0, 0), pygame.FULLSCREEN)`. 전체화면에는 닫기 버튼이 없으므로 ESC 키 종료 처리를 함께 넣는다.
+> ```python
+> screen = pygame.display.set_mode((WIDTH, HEIGHT), pygame.FULLSCREEN)
+> # 이벤트 루프에 추가:
+> if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+>     running = False
+> ```
 
 ---
 

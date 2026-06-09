@@ -72,7 +72,7 @@ MotionView/
 
 1. **완료** ? 콘솔 백본 → tag `Init_Consol` (main 공통)
 2. **완료** ? pygame-ce Hello World 창 → tag `Init_Pygame`
-3. **다음** ? 핀볼 게임
+3. **완료** ? 핀볼 게임 (공/패들, 방향키 조작)
 
 ## 파일 명명 규칙
 
