@@ -68,11 +68,11 @@ MotionView/
 - `FALLBACK_VERSION` 은 git 태그로 버전을 알 수 없을 때만 쓰는 정적 대안값이다 (메인 버전 아님).
 - 빌드 로그(`dist\buildlog_*.txt`)에도 동일 우선순위로 구한 버전을 출력한다.
 
-## 개발 단계
+## 개발 단계 (b_qt5 브랜치)
 
-1. **완료** ? 콘솔 기반 Hello World (`main_MotionView.py`) → tag `Init_Consol`
-2. **다음** ? PySide6 최소 창 → tag `Init_PySide6`
-3. **이후** ? MotionView 기능 개발 (main 브랜치)
+1. **완료** ? 콘솔 백본 → tag `Init_Consol` (main 공통)
+2. **완료** ? PyQt5 최소 창 → tag `Init_Qt5`
+3. **다음** ? 메뉴바·헬프 GUI
 
 ## 파일 명명 규칙
 

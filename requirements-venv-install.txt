@@ -1,4 +1,5 @@
 # venv package list (pinned)
 # install : scripts\installModules.cmd   -> pip install -r this file
 # update  : scripts\makeVenvFreeze.cmd   -> pip freeze overwrites this file
+PyQt5>=5.15
 PyInstaller>=5.0
