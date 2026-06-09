@@ -22,6 +22,7 @@ MotionView/
 ├── core/                      ← 설정·알고리즘 (config, channels, data_loader)
 ├── ui/                        ← 플롯 아이템·테마 (plot_items, theme_manager)
 ├── datas/                     ← 예제 데이터셋 (JapaneseBlackBeefData CSV)
+├── help/                      ← 번들 헬프 페이지 (index.html, F1)
 ├── .vscode/                   ← VS Code 공유 설정 (형상관리 포함)
 │   ├── settings.json          ← 인터프리터(venv) 자동 지정
 │   ├── tasks.json             ← venv 셋업 태스크

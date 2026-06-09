@@ -51,6 +51,17 @@ PYTHON_DIR=%USERPROFILE%\AppData\Local\Programs\Python\Python312
 > 빌드된 exe에서 `print()` 출력·예외 메시지를 확인하려면 `01_buildPyApp.cmd` 의 해당 줄에서 `--windowed` 를 제거하고 빌드한다.
 > 소스를 직접 실행(`01_runApp.cmd` 또는 VS Code F5)할 때는 이 옵션이 적용되지 않으므로 항상 콘솔 출력을 볼 수 있다.
 
+### 메뉴 · 도움말
+
+| 메뉴 | 단축키 | 동작 |
+|------|--------|------|
+| `File → Open CSV...` | `Ctrl+O` | 가속도 CSV 파일 열기 |
+| `File → Quit` | `Ctrl+Q` | 종료 |
+| `Help → MotionView Help` | `F1` | 번들 헬프 페이지(`help/index.html`)를 기본 브라우저로 연다 |
+| `Help → Open App Folder` | | 앱(소스/exe) 폴더를 탐색기로 연다 |
+
+> 헬프 페이지(`help/`)는 빌드 시 exe 옆에 함께 복사되므로 배포본에서도 **F1** 으로 열린다.
+
 ---
 
 ## 3. 패키지 관리

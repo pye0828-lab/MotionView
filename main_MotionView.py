@@ -7,6 +7,7 @@ import csv
 import math
 import os
 import sys
+import webbrowser
 from datetime import timedelta
 
 import numpy as np
@@ -157,6 +158,29 @@ class MainWindow(QMainWindow):
         act_quit.triggered.connect(self.close)
         m.addAction(act_quit)
 
+        h = self.menuBar().addMenu("Help")
+        act_help = QAction("MotionView Help", self)
+        act_help.setShortcut("F1")
+        act_help.triggered.connect(self._open_help)
+        h.addAction(act_help)
+        h.addSeparator()
+        act_folder = QAction("Open App Folder", self)
+        act_folder.triggered.connect(self._open_app_folder)
+        h.addAction(act_folder)
+
+    def _open_help(self):
+        # frozen(PyInstaller): exe 옆 / dev: 소스 파일 옆
+        base = os.path.dirname(sys.executable) if getattr(sys, "frozen", False) \
+               else os.path.dirname(os.path.abspath(__file__))
+        path = os.path.join(base, "help", "index.html")
+        webbrowser.open(f"file:///{path.replace(os.sep, '/')}")
+
+    def _open_app_folder(self):
+        if getattr(sys, "frozen", False):
+            folder = os.path.dirname(sys.executable)   # exe 위치
+        else:
+            folder = os.path.dirname(os.path.abspath(__file__))
+        os.startfile(folder)
 
     # ---------- 툴바 ----------
     def _build_toolbar(self):

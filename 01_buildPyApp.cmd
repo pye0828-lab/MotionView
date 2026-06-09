@@ -72,6 +72,7 @@ REM --- Build (console + log simultaneously) ---
 python -m PyInstaller --onedir --windowed --name "%APP_NAME%" main_MotionView.py 2>&1 | %PS_APPEND%
 
 REM --- Copy user-facing folders alongside exe ---
+if exist help  xcopy /E /I /Y help  dist\%APP_NAME%\help  > nul
 if exist datas xcopy /E /I /Y datas dist\%APP_NAME%\datas > nul
 
 REM --- Footer ---
